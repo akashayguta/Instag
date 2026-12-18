@@ -1,0 +1,24 @@
+services:
+  - type: worker
+    name: flash-worker
+    runtime: python
+    region: singapore
+    plan: 8c-32g          # 8 CPU / 32 GB RAM ($450/mo compute). Bigger: 8c-64g, 12c-24g, 12c-48g
+    numInstances: 1
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -u l.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: THREADS
+        value: "250"
+      - key: IG_RPS
+        value: "10"
+      - key: MIN_FOLLOWERS
+        value: "5"
+      - key: TG_CHAT_ID
+        value: "6021047784"
+      - key: TG_BOT_TOKEN
+        sync: false          # enter in Render env — never stored in code
+      - key: TG_SEND_GOOD
+        value: "1"
