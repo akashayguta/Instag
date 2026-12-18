@@ -1,0 +1,3 @@
+requests
+httpx[http2]
+user_agent
